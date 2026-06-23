@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../models/order_model.dart';
+import '../providers/cart_provider.dart';
 import '../services/firestore_service.dart';
 
 class OrderProvider extends ChangeNotifier {
@@ -19,7 +20,10 @@ class OrderProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
 
-  /// Stream all orders (admin)
+  /// Orders awaiting payment verification
+  List<OrderModel> get pendingVerification =>
+      _orders.where((o) => o.needsPaymentVerification).toList();
+
   void streamAllOrders() {
     _orderSubscription?.cancel();
     _orderSubscription = _firestoreService.streamAllOrders().listen(
@@ -34,7 +38,6 @@ class OrderProvider extends ChangeNotifier {
     );
   }
 
-  /// Stream orders for a specific user
   void streamUserOrders(String userId) {
     _userOrderSubscription?.cancel();
     _userOrderSubscription =
@@ -50,12 +53,11 @@ class OrderProvider extends ChangeNotifier {
     );
   }
 
-  /// Create a new order
+  /// Legacy direct create
   Future<String?> createOrder(OrderModel order) async {
     _isLoading = true;
     _error = null;
     notifyListeners();
-
     try {
       final orderId = await _firestoreService.createOrder(order);
       _isLoading = false;
@@ -64,6 +66,30 @@ class OrderProvider extends ChangeNotifier {
     } catch (e) {
       _error = 'Failed to create order. Please try again.';
       _isLoading = false;
+      notifyListeners();
+      return null;
+    }
+  }
+
+  /// SAFE: creates order only if stock is available — throws Exception on failure
+  Future<String?> createOrderWithStockCheck(
+      OrderModel order, List<CartItem> cartItems) async {
+    _isLoading = true;
+    _error = null;
+    notifyListeners();
+    try {
+      final orderId = await _firestoreService.orderWithStockCheck(
+          order.toJson(), cartItems);
+      _isLoading = false;
+      notifyListeners();
+      return orderId;
+    } on Exception {
+      _isLoading = false;
+      notifyListeners();
+      rethrow; // Let the UI handle the specific message
+    } catch (e) {
+      _isLoading = false;
+      _error = 'Failed to place order.';
       notifyListeners();
       return null;
     }

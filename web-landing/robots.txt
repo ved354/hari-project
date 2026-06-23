@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# SEO Landing Pages
+Sitemap: https://sureshhandlooms.com/sitemap.xml
+
+# Block build artifacts
+Disallow: /build/
+Disallow: /.dart_tool/

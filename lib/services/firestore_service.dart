@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/product_model.dart';
 import '../models/order_model.dart';
@@ -6,6 +7,7 @@ import '../models/category_model.dart';
 import '../models/review_model.dart';
 import '../models/enquiry_model.dart';
 import '../models/promotion_model.dart';
+import '../providers/cart_provider.dart';
 
 class FirestoreService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
@@ -14,111 +16,115 @@ class FirestoreService {
   // SETTINGS
   // ============================================================
 
-  /// Get general settings document
   Future<Map<String, dynamic>> getSettings() async {
     final doc = await _db.collection('settings').doc('general').get();
     return doc.data() ?? {};
   }
 
-  /// Stream general settings for real-time updates
   Stream<Map<String, dynamic>> streamSettings() {
-    return _db.collection('settings').doc('general').snapshots().map(
-          (doc) => doc.data() ?? {},
-        );
+    return _db
+        .collection('settings')
+        .doc('general')
+        .snapshots()
+        .map((doc) => doc.data() ?? {});
   }
 
-  /// Update settings fields
   Future<void> updateSettings(Map<String, dynamic> data) async {
-    await _db.collection('settings').doc('general').set(
-          data,
-          SetOptions(merge: true),
-        );
+    await _db
+        .collection('settings')
+        .doc('general')
+        .set(data, SetOptions(merge: true));
+  }
+
+  /// Read admin email from Firestore settings (never hardcode in Dart)
+  Future<String> getAdminEmail() async {
+    final settings = await getSettings();
+    return settings['adminEmail'] ?? 'admin@sureshhandlooms.com';
   }
 
   // ============================================================
   // CATEGORIES
   // ============================================================
 
-  /// Get all visible categories ordered by 'order' field
   Future<List<CategoryModel>> getCategories() async {
-    final snapshot = await _db
-        .collection('categories')
-        .orderBy('order')
-        .get();
+    final snapshot =
+        await _db.collection('categories').orderBy('order').get();
     return snapshot.docs
         .map((doc) => CategoryModel.fromJson(doc.data(), doc.id))
         .toList();
   }
 
-  /// Stream all categories
   Stream<List<CategoryModel>> streamCategories() {
-    return _db.collection('categories').orderBy('order').snapshots().map(
-          (snapshot) => snapshot.docs
-              .map((doc) => CategoryModel.fromJson(doc.data(), doc.id))
-              .toList(),
-        );
+    return _db
+        .collection('categories')
+        .orderBy('order')
+        .snapshots()
+        .map((snapshot) => snapshot.docs
+            .map((doc) => CategoryModel.fromJson(doc.data(), doc.id))
+            .toList());
   }
 
-  /// Add a new category
   Future<String> addCategory(CategoryModel category) async {
     final docRef = await _db.collection('categories').add(category.toJson());
     return docRef.id;
   }
 
-  /// Update a category
   Future<void> updateCategory(String id, Map<String, dynamic> data) async {
     await _db.collection('categories').doc(id).update(data);
   }
 
-  /// Delete a category
   Future<void> deleteCategory(String id) async {
     await _db.collection('categories').doc(id).delete();
   }
 
   // ============================================================
-  // PRODUCTS
+  // PRODUCTS  (all customer queries filter deleted=false)
   // ============================================================
 
-  /// Get all products
-  Future<List<ProductModel>> getProducts() async {
-    final snapshot = await _db
+  Future<List<ProductModel>> getProducts({bool includeDeleted = false}) async {
+    Query<Map<String, dynamic>> query = _db
         .collection('products')
-        .orderBy('createdAt', descending: true)
-        .get();
+        .orderBy('createdAt', descending: true);
+    if (!includeDeleted) {
+      query = query.where('deleted', isEqualTo: false);
+    }
+    final snapshot = await query.limit(20).get();
     return snapshot.docs
         .map((doc) => ProductModel.fromJson(doc.data(), doc.id))
         .toList();
   }
 
-  /// Stream all products
-  Stream<List<ProductModel>> streamProducts() {
-    return _db
+  Stream<List<ProductModel>> streamProducts({bool includeDeleted = false}) {
+    Query<Map<String, dynamic>> query = _db
         .collection('products')
-        .orderBy('createdAt', descending: true)
-        .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) => ProductModel.fromJson(doc.data(), doc.id))
-            .toList());
+        .orderBy('createdAt', descending: true);
+    if (!includeDeleted) {
+      query = query.where('deleted', isEqualTo: false);
+    }
+    return query.limit(20).snapshots().map((snapshot) => snapshot.docs
+        .map((doc) => ProductModel.fromJson(doc.data(), doc.id))
+        .toList());
   }
 
-  /// Get products by category
   Future<List<ProductModel>> getProductsByCategory(String categoryId) async {
     final snapshot = await _db
         .collection('products')
         .where('categoryId', isEqualTo: categoryId)
         .where('available', isEqualTo: true)
+        .where('deleted', isEqualTo: false)
         .orderBy('createdAt', descending: true)
+        .limit(20)
         .get();
     return snapshot.docs
         .map((doc) => ProductModel.fromJson(doc.data(), doc.id))
         .toList();
   }
 
-  /// Get new arrivals (recent products)
   Future<List<ProductModel>> getNewArrivals({int limit = 8}) async {
     final snapshot = await _db
         .collection('products')
         .where('available', isEqualTo: true)
+        .where('deleted', isEqualTo: false)
         .orderBy('createdAt', descending: true)
         .limit(limit)
         .get();
@@ -127,11 +133,11 @@ class FirestoreService {
         .toList();
   }
 
-  /// Get bestsellers (by sold count)
   Future<List<ProductModel>> getBestsellers({int limit = 8}) async {
     final snapshot = await _db
         .collection('products')
         .where('available', isEqualTo: true)
+        .where('deleted', isEqualTo: false)
         .orderBy('soldCount', descending: true)
         .limit(limit)
         .get();
@@ -140,12 +146,12 @@ class FirestoreService {
         .toList();
   }
 
-  /// Search products by name (case-insensitive prefix search)
   Future<List<ProductModel>> searchProducts(String query) async {
     final lowerQuery = query.toLowerCase();
     final snapshot = await _db
         .collection('products')
         .where('available', isEqualTo: true)
+        .where('deleted', isEqualTo: false)
         .orderBy('name')
         .startAt([lowerQuery])
         .endAt(['$lowerQuery\uf8ff'])
@@ -156,7 +162,6 @@ class FirestoreService {
         .toList();
   }
 
-  /// Get products with filters
   Future<List<ProductModel>> getFilteredProducts({
     String? categoryId,
     double? minPrice,
@@ -167,26 +172,24 @@ class FirestoreService {
     String? sortBy,
     bool descending = true,
   }) async {
-    Query<Map<String, dynamic>> query =
-        _db.collection('products').where('available', isEqualTo: true);
+    Query<Map<String, dynamic>> query = _db
+        .collection('products')
+        .where('available', isEqualTo: true)
+        .where('deleted', isEqualTo: false);
 
     if (categoryId != null && categoryId.isNotEmpty) {
       query = query.where('categoryId', isEqualTo: categoryId);
     }
-
     if (colour != null && colour.isNotEmpty) {
       query = query.where('colour', isEqualTo: colour);
     }
-
     if (occasion != null && occasion.isNotEmpty) {
       query = query.where('occasion', isEqualTo: occasion);
     }
-
     if (fabric != null && fabric.isNotEmpty) {
       query = query.where('fabric', isEqualTo: fabric);
     }
 
-    // Apply sort
     switch (sortBy) {
       case 'price_asc':
         query = query.orderBy('price', descending: false);
@@ -204,9 +207,7 @@ class FirestoreService {
         query = query.orderBy('createdAt', descending: true);
     }
 
-    final snapshot = await query.limit(50).get();
-    
-    // Apply price filter client-side (Firestore limitation with inequality on different fields)
+    final snapshot = await query.limit(20).get();
     var products = snapshot.docs
         .map((doc) => ProductModel.fromJson(doc.data(), doc.id))
         .toList();
@@ -221,14 +222,12 @@ class FirestoreService {
     return products;
   }
 
-  /// Get a single product by ID
   Future<ProductModel?> getProduct(String id) async {
     final doc = await _db.collection('products').doc(id).get();
     if (!doc.exists) return null;
     return ProductModel.fromJson(doc.data()!, doc.id);
   }
 
-  /// Stream a single product
   Stream<ProductModel?> streamProduct(String id) {
     return _db.collection('products').doc(id).snapshots().map((doc) {
       if (!doc.exists) return null;
@@ -236,30 +235,44 @@ class FirestoreService {
     });
   }
 
-  /// Add a new product
   Future<String> addProduct(ProductModel product) async {
-    final docRef = await _db.collection('products').add(product.toJson());
+    final data = product.toJson();
+    data['deleted'] = false;
+    final docRef = await _db.collection('products').add(data);
     return docRef.id;
   }
 
-  /// Update a product
   Future<void> updateProduct(String id, Map<String, dynamic> data) async {
     await _db.collection('products').doc(id).update(data);
   }
 
-  /// Delete a product
-  Future<void> deleteProduct(String id) async {
-    await _db.collection('products').doc(id).delete();
+  /// SOFT DELETE — hides from customers, restorable
+  Future<void> softDeleteProduct(String id) async {
+    await _db.collection('products').doc(id).update({
+      'deleted': true,
+      'deletedAt': Timestamp.now(),
+      'available': false,
+    });
   }
 
-  /// Increment product view count
+  /// RESTORE soft-deleted product
+  /// Alias kept for backward compatibility — calls softDelete internally
+  Future<void> deleteProduct(String id) => softDeleteProduct(id);
+
+  Future<void> restoreProduct(String id) async {
+    await _db.collection('products').doc(id).update({
+      'deleted': false,
+      'deletedAt': null,
+      'available': true,
+    });
+  }
+
   Future<void> incrementProductViews(String productId) async {
     await _db.collection('products').doc(productId).update({
       'views': FieldValue.increment(1),
     });
   }
 
-  /// Update product average rating
   Future<void> updateProductRating(String productId) async {
     final reviews = await _db
         .collection('reviews')
@@ -268,7 +281,10 @@ class FirestoreService {
         .get();
 
     if (reviews.docs.isEmpty) {
-      await _db.collection('products').doc(productId).update({'avgRating': 0.0});
+      await _db
+          .collection('products')
+          .doc(productId)
+          .update({'avgRating': 0.0});
       return;
     }
 
@@ -277,18 +293,17 @@ class FirestoreService {
       totalRating += (doc.data()['rating'] ?? 0).toDouble();
     }
     final avg = totalRating / reviews.docs.length;
-
     await _db.collection('products').doc(productId).update({
       'avgRating': double.parse(avg.toStringAsFixed(1)),
     });
   }
 
-  /// Get low stock products
   Future<List<ProductModel>> getLowStockProducts({int threshold = 5}) async {
     final snapshot = await _db
         .collection('products')
         .where('stock', isLessThanOrEqualTo: threshold)
         .where('available', isEqualTo: true)
+        .where('deleted', isEqualTo: false)
         .get();
     return snapshot.docs
         .map((doc) => ProductModel.fromJson(doc.data(), doc.id))
@@ -296,21 +311,20 @@ class FirestoreService {
   }
 
   // ============================================================
-  // ORDERS
+  // ORDERS  (never delete orders — permanent records)
   // ============================================================
 
-  /// Stream all orders (for admin)
   Stream<List<OrderModel>> streamAllOrders() {
     return _db
         .collection('orders')
         .orderBy('createdAt', descending: true)
+        .limit(50)
         .snapshots()
         .map((snapshot) => snapshot.docs
             .map((doc) => OrderModel.fromJson(doc.data(), doc.id))
             .toList());
   }
 
-  /// Stream orders for a specific user
   Stream<List<OrderModel>> streamUserOrders(String userId) {
     return _db
         .collection('orders')
@@ -322,7 +336,6 @@ class FirestoreService {
             .toList());
   }
 
-  /// Stream a single order (for tracking)
   Stream<OrderModel?> streamOrder(String orderId) {
     return _db.collection('orders').doc(orderId).snapshots().map((doc) {
       if (!doc.exists) return null;
@@ -330,35 +343,99 @@ class FirestoreService {
     });
   }
 
-  /// Create a new order
+  /// Legacy direct create (without stock transaction)
   Future<String> createOrder(OrderModel order) async {
     final docRef = await _db.collection('orders').add(order.toJson());
-    
-    // Update sold counts for each item
-    for (var item in order.items) {
-      await _db.collection('products').doc(item.productId).update({
-        'soldCount': FieldValue.increment(item.quantity),
-        'stock': FieldValue.increment(-item.quantity),
-      });
-    }
-    
     return docRef.id;
   }
 
-  /// Update order status
+  /// SAFE ORDER CREATION — Firestore transaction checks stock before placing order.
+  /// Throws Exception with user-friendly message if any item is out of stock.
+  Future<String> orderWithStockCheck(
+    Map<String, dynamic> orderData,
+    List<CartItem> cartItems,
+  ) async {
+    late String orderId;
+
+    await _db.runTransaction((transaction) async {
+      // 1. Read all product docs FIRST (reads before writes in transaction)
+      final productRefs = cartItems
+          .map((item) => _db.collection('products').doc(item.product.id))
+          .toList();
+      final productSnaps =
+          await Future.wait(productRefs.map((ref) => transaction.get(ref)));
+
+      // 2. Check stock for each item
+      for (int i = 0; i < cartItems.length; i++) {
+        final item = cartItems[i];
+        final snap = productSnaps[i];
+        final currentStock = snap.data()?['stock'] ?? 0;
+        final isDeleted = snap.data()?['deleted'] ?? false;
+
+        if (isDeleted || !snap.exists) {
+          throw Exception(
+              '${item.product.name} is no longer available. Please remove it from your cart.');
+        }
+        if (currentStock < item.quantity) {
+          if (currentStock == 0) {
+            throw Exception(
+                'Sorry, ${item.product.name} is out of stock. Please remove it from your cart.');
+          } else {
+            throw Exception(
+                'Sorry, only $currentStock unit(s) of ${item.product.name} are available.');
+          }
+        }
+      }
+
+      // 3. All checks passed — decrement stock
+      for (int i = 0; i < cartItems.length; i++) {
+        final item = cartItems[i];
+        final newStock =
+            (productSnaps[i].data()?['stock'] ?? 0) - item.quantity;
+        transaction.update(productRefs[i], {
+          'stock': newStock,
+          'soldCount': FieldValue.increment(item.quantity),
+          'available': newStock > 0,
+        });
+      }
+
+      // 4. Create order document
+      final orderRef = _db.collection('orders').doc();
+      orderId = orderRef.id;
+      transaction.set(orderRef, {...orderData, 'id': orderId});
+    });
+
+    return orderId;
+  }
+
   Future<void> updateOrderStatus(String orderId, String status,
       {String? cancelReason}) async {
     final data = <String, dynamic>{
       'status': status,
       'statusTimestamps.$status': Timestamp.now(),
     };
-    if (cancelReason != null) {
-      data['cancelReason'] = cancelReason;
-    }
+    if (cancelReason != null) data['cancelReason'] = cancelReason;
     await _db.collection('orders').doc(orderId).update(data);
   }
 
-  /// Get orders by date range
+  /// Admin: confirm UPI payment received → status becomes 'Pending'
+  Future<void> confirmPayment(String orderId) async {
+    await _db.collection('orders').doc(orderId).update({
+      'status': 'Pending',
+      'paymentConfirmedAt': Timestamp.now(),
+      'statusTimestamps.Pending': Timestamp.now(),
+    });
+  }
+
+  /// Admin: reject/cancel due to payment not received
+  Future<void> rejectPayment(String orderId, String reason) async {
+    await _db.collection('orders').doc(orderId).update({
+      'status': 'Cancelled',
+      'cancelReason': reason,
+      'statusTimestamps.Cancelled': Timestamp.now(),
+    });
+  }
+
   Future<List<OrderModel>> getOrdersByDateRange(
       DateTime start, DateTime end) async {
     final snapshot = await _db
@@ -373,7 +450,6 @@ class FirestoreService {
         .toList();
   }
 
-  /// Get today's orders count
   Future<int> getTodaysOrdersCount() async {
     final now = DateTime.now();
     final startOfDay = DateTime(now.year, now.month, now.day);
@@ -385,19 +461,18 @@ class FirestoreService {
     return snapshot.docs.length;
   }
 
-  /// Get total revenue for a date range
   Future<double> getRevenue(DateTime start, DateTime end) async {
     final orders = await getOrdersByDateRange(start, end);
     double total = 0;
     for (var order in orders) {
-      if (order.status != 'Cancelled') {
+      if (order.status != 'Cancelled' &&
+          order.status != 'payment_pending_verification') {
         total += order.totalAmount;
       }
     }
     return total;
   }
 
-  /// Get pending orders count
   Future<int> getPendingOrdersCount() async {
     final snapshot = await _db
         .collection('orders')
@@ -406,50 +481,49 @@ class FirestoreService {
     return snapshot.docs.length;
   }
 
+  Future<int> getVerifyPaymentCount() async {
+    final snapshot = await _db
+        .collection('orders')
+        .where('status', isEqualTo: 'payment_pending_verification')
+        .get();
+    return snapshot.docs.length;
+  }
+
   // ============================================================
   // USERS
   // ============================================================
 
-  /// Get or create user document
   Future<UserModel> getOrCreateUser(String uid, String email,
       {String name = ''}) async {
     final doc = await _db.collection('users').doc(uid).get();
-    if (doc.exists) {
-      return UserModel.fromJson(doc.data()!, doc.id);
-    }
+    if (doc.exists) return UserModel.fromJson(doc.data()!, doc.id);
     final user = UserModel(id: uid, email: email, name: name);
     await _db.collection('users').doc(uid).set(user.toJson());
     return user;
   }
 
-  /// Get user by ID
   Future<UserModel?> getUser(String uid) async {
     final doc = await _db.collection('users').doc(uid).get();
     if (!doc.exists) return null;
     return UserModel.fromJson(doc.data()!, doc.id);
   }
 
-  /// Update user data
   Future<void> updateUser(String uid, Map<String, dynamic> data) async {
     await _db.collection('users').doc(uid).update(data);
   }
 
-  /// Toggle wishlist item
   Future<void> toggleWishlist(String uid, String productId) async {
     final doc = await _db.collection('users').doc(uid).get();
     if (!doc.exists) return;
-
     final wishlist = List<String>.from(doc.data()?['wishlist'] ?? []);
     if (wishlist.contains(productId)) {
       wishlist.remove(productId);
     } else {
       wishlist.add(productId);
     }
-
     await _db.collection('users').doc(uid).update({'wishlist': wishlist});
   }
 
-  /// Get all users (for admin)
   Future<List<UserModel>> getAllUsers() async {
     final snapshot = await _db.collection('users').get();
     return snapshot.docs
@@ -457,7 +531,6 @@ class FirestoreService {
         .toList();
   }
 
-  /// Stream user document
   Stream<UserModel?> streamUser(String uid) {
     return _db.collection('users').doc(uid).snapshots().map((doc) {
       if (!doc.exists) return null;
@@ -469,7 +542,6 @@ class FirestoreService {
   // REVIEWS
   // ============================================================
 
-  /// Get visible reviews for a product
   Future<List<ReviewModel>> getProductReviews(String productId) async {
     final snapshot = await _db
         .collection('reviews')
@@ -482,7 +554,6 @@ class FirestoreService {
         .toList();
   }
 
-  /// Get all reviews (for admin)
   Stream<List<ReviewModel>> streamAllReviews() {
     return _db
         .collection('reviews')
@@ -493,22 +564,22 @@ class FirestoreService {
             .toList());
   }
 
-  /// Add a review
   Future<String> addReview(ReviewModel review) async {
     final docRef = await _db.collection('reviews').add(review.toJson());
     return docRef.id;
   }
 
-  /// Toggle review visibility
   Future<void> toggleReviewVisibility(String reviewId, bool visible) async {
-    await _db.collection('reviews').doc(reviewId).update({'visible': visible});
+    await _db
+        .collection('reviews')
+        .doc(reviewId)
+        .update({'visible': visible});
   }
 
   // ============================================================
   // ENQUIRIES
   // ============================================================
 
-  /// Stream all enquiries (for admin)
   Stream<List<EnquiryModel>> streamEnquiries() {
     return _db
         .collection('enquiries')
@@ -519,18 +590,15 @@ class FirestoreService {
             .toList());
   }
 
-  /// Submit an enquiry
   Future<String> submitEnquiry(EnquiryModel enquiry) async {
     final docRef = await _db.collection('enquiries').add(enquiry.toJson());
     return docRef.id;
   }
 
-  /// Mark enquiry as read
   Future<void> markEnquiryRead(String id) async {
     await _db.collection('enquiries').doc(id).update({'read': true});
   }
 
-  /// Get unread enquiries count
   Future<int> getUnreadEnquiriesCount() async {
     final snapshot = await _db
         .collection('enquiries')
@@ -543,7 +611,6 @@ class FirestoreService {
   // PROMOTIONS
   // ============================================================
 
-  /// Get active promotions
   Future<List<PromotionModel>> getActivePromotions() async {
     final snapshot = await _db
         .collection('promotions')
@@ -555,7 +622,6 @@ class FirestoreService {
         .toList();
   }
 
-  /// Stream all promotions (for admin)
   Stream<List<PromotionModel>> streamPromotions() {
     return _db
         .collection('promotions')
@@ -566,18 +632,15 @@ class FirestoreService {
             .toList());
   }
 
-  /// Add a promotion
   Future<String> addPromotion(PromotionModel promo) async {
     final docRef = await _db.collection('promotions').add(promo.toJson());
     return docRef.id;
   }
 
-  /// Update a promotion
   Future<void> updatePromotion(String id, Map<String, dynamic> data) async {
     await _db.collection('promotions').doc(id).update(data);
   }
 
-  /// Delete a promotion
   Future<void> deletePromotion(String id) async {
     await _db.collection('promotions').doc(id).delete();
   }
@@ -586,7 +649,6 @@ class FirestoreService {
   // DISCOUNT CODES
   // ============================================================
 
-  /// Validate a discount code
   Future<Map<String, dynamic>?> validateDiscountCode(String code) async {
     final doc = await _db.collection('discountCodes').doc(code).get();
     if (!doc.exists) return null;
@@ -604,20 +666,16 @@ class FirestoreService {
     return data;
   }
 
-  /// Increment discount code usage count
   Future<void> useDiscountCode(String code) async {
     await _db.collection('discountCodes').doc(code).update({
       'usedCount': FieldValue.increment(1),
     });
   }
 
-  /// Add a discount code (admin)
-  Future<void> addDiscountCode(
-      String code, Map<String, dynamic> data) async {
+  Future<void> addDiscountCode(String code, Map<String, dynamic> data) async {
     await _db.collection('discountCodes').doc(code).set(data);
   }
 
-  /// Stream discount codes (admin)
   Stream<QuerySnapshot<Map<String, dynamic>>> streamDiscountCodes() {
     return _db.collection('discountCodes').snapshots();
   }
@@ -626,24 +684,29 @@ class FirestoreService {
   // DASHBOARD AGGREGATIONS
   // ============================================================
 
-  /// Get sales by category for the dashboard chart
   Future<Map<String, double>> getSalesByCategory() async {
     final orders = await _db
         .collection('orders')
         .where('status', isNotEqualTo: 'Cancelled')
+        .limit(100)
         .get();
 
     final Map<String, double> salesByCategory = {};
 
     for (var doc in orders.docs) {
-      final items = List<Map<String, dynamic>>.from(doc.data()['items'] ?? []);
+      final status = doc.data()['status'] ?? '';
+      if (status == 'payment_pending_verification') continue;
+
+      final items =
+          List<Map<String, dynamic>>.from(doc.data()['items'] ?? []);
       for (var item in items) {
         final productId = item['productId'] ?? '';
         if (productId.isNotEmpty) {
           final productDoc =
               await _db.collection('products').doc(productId).get();
           if (productDoc.exists) {
-            final categoryId = productDoc.data()?['categoryId'] ?? 'Other';
+            final categoryId =
+                productDoc.data()?['categoryId'] ?? 'Other';
             final amount =
                 (item['price'] ?? 0).toDouble() * (item['quantity'] ?? 1);
             salesByCategory[categoryId] =
@@ -654,5 +717,29 @@ class FirestoreService {
     }
 
     return salesByCategory;
+  }
+
+  // ============================================================
+  // BACKUP EXPORT
+  // ============================================================
+
+  /// Exports all products and orders as a JSON string for admin backup.
+  Future<String> exportAllDataAsJson() async {
+    final productsSnap =
+        await _db.collection('products').get();
+    final ordersSnap =
+        await _db.collection('orders').get();
+
+    final data = {
+      'exportedAt': DateTime.now().toIso8601String(),
+      'products': productsSnap.docs
+          .map((doc) => {'id': doc.id, ...doc.data()})
+          .toList(),
+      'orders': ordersSnap.docs
+          .map((doc) => {'id': doc.id, ...doc.data()})
+          .toList(),
+    };
+
+    return jsonEncode(data);
   }
 }

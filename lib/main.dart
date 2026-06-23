@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'firebase_options.dart';
 
 // Providers
@@ -17,6 +18,7 @@ import 'core/themes/app_theme.dart';
 // Services
 import 'services/notification_service.dart';
 import 'services/analytics_service.dart';
+import 'core/utils/connectivity_service.dart';
 
 // Admin Screens
 import 'screens/admin/admin_login_screen.dart';
@@ -50,6 +52,9 @@ import 'screens/customer/login_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Load environment variables
+  await dotenv.load(fileName: '.env');
+
   // Initialize Firebase
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
@@ -80,6 +85,7 @@ class SureshHandloomsApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => CartProvider()),
         ChangeNotifierProvider(create: (_) => OrderProvider()),
         ChangeNotifierProvider(create: (_) => SettingsProvider()),
+        ChangeNotifierProvider(create: (_) => ConnectivityService()),
       ],
       child: MaterialApp(
         title: 'Suresh Handlooms and Weavers',

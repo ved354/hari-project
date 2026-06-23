@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suresh Handlooms & Weavers — Premium Handwoven Sarees Online</title>
+  <meta name="description" content="Shop authentic handwoven sarees from Suresh Handlooms & Weavers. Pure silk, cotton, Banarasi & designer sarees crafted by master weavers. Free delivery across India." />
+  <meta name="keywords" content="handwoven sarees, silk sarees, Banarasi saree, handloom sarees, buy sarees online, pure silk saree, cotton sarees, designer sarees India" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sureshhandlooms.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sureshhandlooms.com/" />
+  <meta property="og:title" content="Suresh Handlooms & Weavers — Premium Handwoven Sarees" />
+  <meta property="og:description" content="Authentic handwoven sarees crafted by master weavers. Pure silk, cotton, Banarasi & designer collections." />
+  <meta property="og:image" content="https://sureshhandlooms.com/assets/og-image.jpg" />
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Suresh Handlooms and Weavers",
+    "description": "Premium handwoven sarees crafted by master weavers",
+    "url": "https://sureshhandlooms.com",
+    "telephone": "+91-XXXXXXXXXX",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "IN"
+    },
+    "sameAs": [],
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      "opens": "09:00",
+      "closes": "20:00"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #8B1A1A;
+      --primary-light: #B5451B;
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --cream: #FAF6F0;
+      --text: #1A1A1A;
+      --text-muted: #5C5C5C;
+      --white: #FFFFFF;
+      --border: rgba(139,26,26,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--primary); text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted);
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta {
+      background: var(--primary); color: var(--white);
+      padding: 8px 20px; border-radius: 8px;
+      text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--primary-light); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1A0A0A 0%, #3D1010 40%, #5C1A1A 70%, #8B1A1A 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 100px 5% 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-light);
+      padding: 6px 20px; border-radius: 100px;
+      font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700; color: var(--white);
+      line-height: 1.15; margin-bottom: 20px;
+    }
+    .hero h1 em { color: var(--gold-light); font-style: normal; }
+    .hero p {
+      font-size: 1.1rem; color: rgba(255,255,255,0.75);
+      max-width: 560px; margin: 0 auto 36px;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #A87C2A);
+      color: #1A0A0A; padding: 14px 32px;
+      border-radius: 10px; text-decoration: none;
+      font-weight: 700; font-size: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.5); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.4); color: var(--white);
+      padding: 12px 28px; border-radius: 10px;
+      text-decoration: none; font-weight: 500;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold-light); background: rgba(201,168,76,0.1); }
+
+    .hero-stats {
+      display: flex; gap: 48px; justify-content: center;
+      margin-top: 56px; padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--gold-light);
+    }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: 80px 5%; }
+    .section-tag {
+      font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700;
+      color: var(--text); margin-bottom: 16px;
+    }
+    .section-sub { color: var(--text-muted); font-size: 1rem; max-width: 600px; }
+
+    /* ─── FEATURES ─── */
+    .features { background: var(--cream); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px; margin-top: 48px;
+    }
+    .feature-card {
+      background: var(--white); border-radius: 16px;
+      padding: 28px; text-align: center;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+    .feature-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px; font-size: 1.5rem;
+    }
+    .feature-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+    .feature-card p { font-size: 0.88rem; color: var(--text-muted); }
+
+    /* ─── CATEGORIES ─── */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px; margin-top: 48px;
+    }
+    .cat-card {
+      border-radius: 16px; overflow: hidden;
+      background: linear-gradient(135deg, var(--primary) 0%, #5C1A1A 100%);
+      padding: 40px 20px; text-align: center;
+      text-decoration: none; color: var(--white);
+      transition: transform 0.3s;
+    }
+    .cat-card:hover { transform: scale(1.03); }
+    .cat-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .cat-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; }
+    .cat-card p { font-size: 0.8rem; opacity: 0.75; margin-top: 4px; }
+
+    /* ─── HOW IT WORKS ─── */
+    .how { background: var(--cream); }
+    .steps { display: flex; gap: 40px; margin-top: 48px; flex-wrap: wrap; }
+    .step { flex: 1; min-width: 200px; display: flex; gap: 16px; }
+    .step-num {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: var(--primary); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.1rem;
+    }
+    .step h3 { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+    .step p { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* ─── TESTIMONIALS ─── */
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; margin-top: 48px;
+    }
+    .review-card {
+      background: var(--white); border-radius: 16px; padding: 24px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+    .stars { color: var(--gold); font-size: 1rem; margin-bottom: 12px; }
+    .review-text { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; font-style: italic; }
+    .reviewer { font-weight: 600; font-size: 0.85rem; }
+
+    /* ─── CTA BANNER ─── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--primary), #5C1A1A);
+      text-align: center; padding: 80px 5%; color: var(--white);
+    }
+    .cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      margin-bottom: 16px;
+    }
+    .cta-banner p { color: rgba(255,255,255,0.75); max-width: 500px; margin: 0 auto 36px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0D0505; color: rgba(255,255,255,0.6);
+      padding: 48px 5% 28px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px; margin-bottom: 40px;
+    }
+    .footer-brand { }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 12px;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-desc { font-size: 0.85rem; line-height: 1.7; }
+    footer h4 { color: var(--white); font-size: 0.9rem; margin-bottom: 16px; font-weight: 600; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 8px; }
+    footer ul a { text-decoration: none; color: rgba(255,255,255,0.55); font-size: 0.85rem; transition: color 0.2s; }
+    footer ul a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; flex-wrap: wrap; gap: 12px;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-stats { gap: 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .steps { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Suresh Handlooms Home">Suresh <span>Handlooms</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="#categories">Collections</a></li>
+      <li><a href="#features">Why Us</a></li>
+      <li><a href="#how-it-works">How to Order</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="#shop" class="nav-cta" id="hero-shop-btn">Shop Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-content">
+      <div class="hero-badge">✨ Since 1985 — Master Weavers of India</div>
+      <h1 id="hero-heading">
+        Authentic <em>Handwoven</em><br />Sarees, Delivered<br />to Your Door
+      </h1>
+      <p>Discover pure silk, cotton, and Banarasi sarees crafted by third-generation master weavers. Every saree tells a story of tradition, artistry, and love.</p>
+      <div class="hero-btns">
+        <a href="#shop" class="btn-primary" id="hero-shop-link">🛍️ Browse Collection</a>
+        <a href="#how-it-works" class="btn-outline" id="hero-learn-link">How to Order</a>
+      </div>
+      <div class="hero-stats" role="list" aria-label="Key statistics">
+        <div class="stat" role="listitem">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Saree Designs</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-num">5,000+</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-num">40+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features" aria-labelledby="features-heading">
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-title" id="features-heading">The Suresh Handlooms Promise</h2>
+    <p class="section-sub">Every saree that leaves our loom carries the weight of generations of tradition and the promise of unmatched quality.</p>
+    <div class="features-grid" role="list">
+      <article class="feature-card" role="listitem">
+        <div class="feature-icon" aria-hidden="true">🧵</div>
+        <h3>100% Authentic Handwoven</h3>
+        <p>Every saree is hand-woven on traditional looms by certified master weavers. No machine-made imitations.</p>
+      </article>
+      <article class="feature-card" role="listitem">
+        <div class="feature-icon" aria-hidden="true">🌿</div>
+        <h3>Natural Dyes & Pure Fabrics</h3>
+        <p>We use only natural silk, pure cotton, and Zari threads. No harmful chemicals, safe for sensitive skin.</p>
+      </article>
+      <article class="feature-card" role="listitem">
+        <div class="feature-icon" aria-hidden="true">🚚</div>
+        <h3>Free Pan-India Delivery</h3>
+        <p>Free shipping on all orders. Carefully packed and delivered within 5–7 business days anywhere in India.</p>
+      </article>
+      <article class="feature-card" role="listitem">
+        <div class="feature-icon" aria-hidden="true">🔒</div>
+        <h3>Secure UPI Payments</h3>
+        <p>Pay via any UPI app — BHIM, PhonePe, Google Pay. Secure and verified before your order ships.</p>
+      </article>
+      <article class="feature-card" role="listitem">
+        <div class="feature-icon" aria-hidden="true">↩️</div>
+        <h3>7-Day Easy Returns</h3>
+        <p>Not satisfied? Return within 7 days for a full refund or exchange. No questions asked.</p>
+      </article>
+      <article class="feature-card" role="listitem">
+        <div class="feature-icon" aria-hidden="true">🏅</div>
+        <h3>GI-Tagged Handlooms</h3>
+        <p>Our weavers hold GI certification, guaranteeing authenticity and fair trade practices.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="categories" aria-labelledby="categories-heading">
+    <div class="section-tag">Our Collections</div>
+    <h2 class="section-title" id="categories-heading">Sarees for Every Occasion</h2>
+    <p class="section-sub">From everyday cotton to bridal silk — we have the perfect saree for every moment of your life.</p>
+    <div class="categories-grid" role="list">
+      <a href="#shop" class="cat-card" id="cat-silk" role="listitem">
+        <div class="cat-icon" aria-hidden="true">🥻</div>
+        <h3>Pure Silk Sarees</h3>
+        <p>Kanjivaram, Mysore & more</p>
+      </a>
+      <a href="#shop" class="cat-card" id="cat-cotton" role="listitem">
+        <div class="cat-icon" aria-hidden="true">☁️</div>
+        <h3>Cotton Handlooms</h3>
+        <p>Breathable everyday wear</p>
+      </a>
+      <a href="#shop" class="cat-card" id="cat-banarasi" role="listitem">
+        <div class="cat-icon" aria-hidden="true">✨</div>
+        <h3>Banarasi Sarees</h3>
+        <p>Rich Zari & brocade work</p>
+      </a>
+      <a href="#shop" class="cat-card" id="cat-bridal" role="listitem">
+        <div class="cat-icon" aria-hidden="true">💍</div>
+        <h3>Bridal Collection</h3>
+        <p>Special occasion masterpieces</p>
+      </a>
+      <a href="#shop" class="cat-card" id="cat-designer" role="listitem">
+        <div class="cat-icon" aria-hidden="true">🎨</div>
+        <h3>Designer Sarees</h3>
+        <p>Contemporary patterns</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how-it-works" aria-labelledby="how-heading">
+    <div class="section-tag">Simple Process</div>
+    <h2 class="section-title" id="how-heading">How to Order Your Saree</h2>
+    <p class="section-sub">From selection to doorstep in 4 simple steps. No complexity, just beautiful sarees.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num" aria-hidden="true">1</div>
+        <div>
+          <h3>Browse & Select</h3>
+          <p>Explore our collection of 500+ sarees. Filter by fabric, occasion, colour, and price to find your perfect match.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" aria-hidden="true">2</div>
+        <div>
+          <h3>Place Your Order</h3>
+          <p>Add to cart, enter your delivery address, and review your order summary before payment.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" aria-hidden="true">3</div>
+        <div>
+          <h3>Pay via UPI</h3>
+          <p>Scan our QR code or pay via any UPI app. Enter your Transaction ID to confirm. We verify every payment manually.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" aria-hidden="true">4</div>
+        <div>
+          <h3>Track & Receive</h3>
+          <p>Get real-time order updates. Your saree arrives beautifully packaged within 5–7 business days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" aria-labelledby="reviews-heading">
+    <div class="section-tag">Customer Love</div>
+    <h2 class="section-title" id="reviews-heading">What Our Customers Say</h2>
+    <div class="reviews-grid" role="list">
+      <article class="review-card" role="listitem">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-text">"The Kanjivaram silk saree I ordered was absolutely stunning. The quality is beyond what I expected and the colors are so vibrant. Will definitely order again!"</p>
+        <div class="reviewer">Priya Venkatesh, Chennai</div>
+      </article>
+      <article class="review-card" role="listitem">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-text">"Wore the Banarasi for my daughter's engagement. Everyone kept complimenting it! The zari work is exquisite and feels premium. Suresh Handlooms is the real deal."</p>
+        <div class="reviewer">Meena Sharma, Delhi</div>
+      </article>
+      <article class="review-card" role="listitem">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-text">"Ordered 3 cotton sarees for daily wear. They're so comfortable and the weave is so fine. The packaging was beautiful and delivery was quick. Highly recommended!"</p>
+        <div class="reviewer">Lakshmi Reddy, Hyderabad</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner" id="shop" aria-labelledby="cta-heading">
+    <h2 id="cta-heading">Find Your Perfect Saree Today</h2>
+    <p>Browse our full collection of handwoven sarees. New arrivals added every week. Shop from the comfort of your home.</p>
+    <a href="#" class="btn-primary" id="cta-app-link">Open the App to Shop →</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Suresh <span>Handlooms</span> & Weavers</div>
+        <p class="footer-desc">Celebrating the art of handloom weaving since 1985. Bringing authentic Indian textile traditions to homes across the country.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#categories">Collections</a></li>
+          <li><a href="#features">About Us</a></li>
+          <li><a href="#how-it-works">How to Order</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="contact.html">Customer Care</a></li>
+          <li><a href="#">Returns & Exchanges</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Suresh Handlooms and Weavers. All rights reserved.</span>
+      <span>Made with ❤️ in India</span>
+    </div>
+  </footer>
+
+</body>
+</html>

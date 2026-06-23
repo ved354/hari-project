@@ -18,6 +18,8 @@ class ProductModel {
   final int soldCount;
   final int views;
   final double avgRating;
+  final bool deleted;
+  final DateTime? deletedAt;
   final DateTime createdAt;
 
   ProductModel({
@@ -38,6 +40,8 @@ class ProductModel {
     this.soldCount = 0,
     this.views = 0,
     this.avgRating = 0.0,
+    this.deleted = false,
+    this.deletedAt,
     DateTime? createdAt,
   }) : createdAt = createdAt ?? DateTime.now();
 
@@ -60,6 +64,10 @@ class ProductModel {
       soldCount: json['soldCount'] ?? 0,
       views: json['views'] ?? 0,
       avgRating: (json['avgRating'] ?? 0.0).toDouble(),
+      deleted: json['deleted'] ?? false,
+      deletedAt: json['deletedAt'] != null
+          ? (json['deletedAt'] as Timestamp).toDate()
+          : null,
       createdAt: json['createdAt'] != null
           ? (json['createdAt'] as Timestamp).toDate()
           : DateTime.now(),
@@ -84,6 +92,8 @@ class ProductModel {
       'soldCount': soldCount,
       'views': views,
       'avgRating': avgRating,
+      'deleted': deleted,
+      'deletedAt': deletedAt != null ? Timestamp.fromDate(deletedAt!) : null,
       'createdAt': Timestamp.fromDate(createdAt),
     };
   }
@@ -106,6 +116,8 @@ class ProductModel {
     int? soldCount,
     int? views,
     double? avgRating,
+    bool? deleted,
+    DateTime? deletedAt,
     DateTime? createdAt,
   }) {
     return ProductModel(
@@ -126,6 +138,8 @@ class ProductModel {
       soldCount: soldCount ?? this.soldCount,
       views: views ?? this.views,
       avgRating: avgRating ?? this.avgRating,
+      deleted: deleted ?? this.deleted,
+      deletedAt: deletedAt ?? this.deletedAt,
       createdAt: createdAt ?? this.createdAt,
     );
   }

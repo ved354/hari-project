@@ -46,10 +46,13 @@ class OrderModel {
   final String address;
   final List<OrderItem> items;
   final double totalAmount;
-  final String upiRefNumber;
+  final String upiRefNumber;       // Legacy: customer-entered ref
+  final String orderRefId;         // NEW: UUID generated at checkout (shown to customer as payment note)
+  final String upiTransactionId;   // NEW: 12-digit UTR from customer's UPI app
   final String status;
   final String cancelReason;
   final DateTime createdAt;
+  final DateTime? paymentConfirmedAt; // NEW: when admin confirmed payment
   final Map<String, DateTime>? statusTimestamps;
 
   OrderModel({
@@ -61,14 +64,16 @@ class OrderModel {
     this.items = const [],
     required this.totalAmount,
     this.upiRefNumber = '',
+    this.orderRefId = '',
+    this.upiTransactionId = '',
     this.status = 'Pending',
     this.cancelReason = '',
     this.statusTimestamps,
+    this.paymentConfirmedAt,
     DateTime? createdAt,
   }) : createdAt = createdAt ?? DateTime.now();
 
   factory OrderModel.fromJson(Map<String, dynamic> json, String id) {
-    // Parse statusTimestamps map
     Map<String, DateTime>? timestamps;
     if (json['statusTimestamps'] != null) {
       timestamps = {};
@@ -91,9 +96,14 @@ class OrderModel {
           [],
       totalAmount: (json['totalAmount'] ?? 0).toDouble(),
       upiRefNumber: json['upiRefNumber'] ?? '',
+      orderRefId: json['orderRefId'] ?? '',
+      upiTransactionId: json['upiTransactionId'] ?? '',
       status: json['status'] ?? 'Pending',
       cancelReason: json['cancelReason'] ?? '',
       statusTimestamps: timestamps,
+      paymentConfirmedAt: json['paymentConfirmedAt'] != null
+          ? (json['paymentConfirmedAt'] as Timestamp).toDate()
+          : null,
       createdAt: json['createdAt'] != null
           ? (json['createdAt'] as Timestamp).toDate()
           : DateTime.now(),
@@ -109,6 +119,8 @@ class OrderModel {
       'items': items.map((item) => item.toJson()).toList(),
       'totalAmount': totalAmount,
       'upiRefNumber': upiRefNumber,
+      'orderRefId': orderRefId,
+      'upiTransactionId': upiTransactionId,
       'status': status,
       'cancelReason': cancelReason,
       'createdAt': Timestamp.fromDate(createdAt),
@@ -117,6 +129,10 @@ class OrderModel {
     if (statusTimestamps != null) {
       data['statusTimestamps'] = statusTimestamps!
           .map((key, value) => MapEntry(key, Timestamp.fromDate(value)));
+    }
+
+    if (paymentConfirmedAt != null) {
+      data['paymentConfirmedAt'] = Timestamp.fromDate(paymentConfirmedAt!);
     }
 
     return data;
@@ -131,9 +147,12 @@ class OrderModel {
     List<OrderItem>? items,
     double? totalAmount,
     String? upiRefNumber,
+    String? orderRefId,
+    String? upiTransactionId,
     String? status,
     String? cancelReason,
     Map<String, DateTime>? statusTimestamps,
+    DateTime? paymentConfirmedAt,
     DateTime? createdAt,
   }) {
     return OrderModel(
@@ -145,16 +164,21 @@ class OrderModel {
       items: items ?? this.items,
       totalAmount: totalAmount ?? this.totalAmount,
       upiRefNumber: upiRefNumber ?? this.upiRefNumber,
+      orderRefId: orderRefId ?? this.orderRefId,
+      upiTransactionId: upiTransactionId ?? this.upiTransactionId,
       status: status ?? this.status,
       cancelReason: cancelReason ?? this.cancelReason,
       statusTimestamps: statusTimestamps ?? this.statusTimestamps,
+      paymentConfirmedAt: paymentConfirmedAt ?? this.paymentConfirmedAt,
       createdAt: createdAt ?? this.createdAt,
     );
   }
 
-  /// Status progression index (0-4)
+  /// Status progression index (0–3, -1 for cancelled)
   int get statusIndex {
     switch (status) {
+      case 'payment_pending_verification':
+        return -2; // special pre-flow state
       case 'Pending':
         return 0;
       case 'Packed':
@@ -170,8 +194,20 @@ class OrderModel {
     }
   }
 
-  /// All valid statuses
+  bool get needsPaymentVerification => status == 'payment_pending_verification';
+
+  /// All valid statuses for the stepper
   static const List<String> allStatuses = [
+    'payment_pending_verification',
+    'Pending',
+    'Packed',
+    'Shipped',
+    'Delivered',
+    'Cancelled',
+  ];
+
+  /// Admin-changeable statuses (after payment is confirmed)
+  static const List<String> adminStatuses = [
     'Pending',
     'Packed',
     'Shipped',

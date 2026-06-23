@@ -1,0 +1,67 @@
+Flutter crash report.
+Please report a bug at https://github.com/flutter/flutter/issues.
+
+## command
+
+flutter run -d web-server --web-port 8080 --web-hostname 127.0.0.1
+
+## exception
+
+SocketException: SocketException: Error event raised in event handler : error condition has been reset, port = 0
+
+```
+#0      _NativeSocket.multiplex (dart:io-patch/socket_patch.dart:1471:32)
+#1      _RawReceivePort._handleMessage (dart:isolate-patch/isolate_patch.dart:184:12)
+```
+
+## flutter doctor
+
+```
+[✓] Flutter (Channel stable, 3.24.5, on Ubuntu 24.04.4 LTS 6.17.0-35-generic, locale en_US.UTF-8)
+    • Flutter version 3.24.5 on channel stable at /home/vedanth-sai-ram/flutter
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision dec2ee5c1f (1 year, 7 months ago), 2024-11-13 11:13:06 -0800
+    • Engine revision a18df97ca5
+    • Dart version 3.5.4
+    • DevTools version 2.37.3
+
+[✓] Android toolchain - develop for Android devices (Android SDK version 34.0.0)
+    • Android SDK at /home/vedanth-sai-ram/Android
+    • Platform android-35, build-tools 34.0.0
+    • ANDROID_HOME = /home/vedanth-sai-ram/Android/Sdk
+    • Java binary at: /usr/bin/java
+    • Java version OpenJDK Runtime Environment (build 21.0.11+10-1-24.04.2-Ubuntu)
+    • All Android licenses accepted.
+
+[✓] Chrome - develop for the web
+    • Chrome at google-chrome
+
+[✗] Linux toolchain - develop for Linux desktop
+    ✗ clang++ is required for Linux development.
+      It is likely available from your distribution (e.g.: apt install clang), or can be downloaded
+      from https://releases.llvm.org/
+    • cmake version 3.28.3
+    • ninja version 1.11.1
+    • pkg-config version 1.8.1
+    ✗ GTK 3.0 development libraries are required for Linux development.
+      They are likely available from your distribution (e.g.: apt install libgtk-3-dev)
+
+[!] Android Studio (not installed)
+    • Android Studio not found; download from https://developer.android.com/studio/index.html
+      (or visit https://flutter.dev/to/linux-android-setup for detailed instructions).
+
+[✓] VS Code (version 1.124.0)
+    • VS Code at /snap/code/current/usr/share/code
+    • Flutter extension can be installed from:
+      🔨 https://marketplace.visualstudio.com/items?itemName=Dart-Code.flutter
+
+[✓] Connected device (3 available)
+    • Linux (desktop)  • linux      • linux-x64      • Ubuntu 24.04.4 LTS 6.17.0-35-generic
+    • Web Server (web) • web-server • web-javascript • Flutter Tools
+    • Chrome (web)     • chrome     • web-javascript • Google Chrome 148.0.7778.167
+
+[✓] Network resources
+    • All expected network resources are available.
+
+! Doctor found issues in 2 categories.
+```
