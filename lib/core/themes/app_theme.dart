@@ -56,7 +56,7 @@ class AppTheme {
       ),
 
       // Cards
-      cardTheme: CardThemeData(
+      cardTheme: CardTheme(
         color: AppColors.cardBackground,
         elevation: 2,
         shadowColor: AppColors.shadow,
@@ -170,7 +170,7 @@ class AppTheme {
       ),
 
       // Dialog
-      dialogTheme: DialogThemeData(
+      dialogTheme: DialogTheme(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
         ),
@@ -190,7 +190,7 @@ class AppTheme {
       ),
 
       // Tab Bar
-      tabBarTheme: const TabBarThemeData(
+      tabBarTheme: const TabBarTheme(
         labelColor: AppColors.gold,
         unselectedLabelColor: AppColors.textOnPrimary,
         indicatorColor: AppColors.gold,

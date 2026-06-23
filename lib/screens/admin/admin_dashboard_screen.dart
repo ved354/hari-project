@@ -32,7 +32,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
 
   Future<void> _loadDashboardData() async {
     final now = DateTime.now();
-    final startOfDay = DateTime(now.year, now.month, now.day);
     final startOfMonth = DateTime(now.year, now.month, 1);
     final results = await Future.wait([
       _firestoreService.getTodaysOrdersCount(),
@@ -123,7 +122,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               Container(
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.1),
+                  color: color.withOpacity( 0.1),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Icon(Icons.trending_up, color: color, size: 16),
@@ -226,7 +225,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     return Card(
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: _getStatusColor(order.status).withValues(alpha: 0.1),
+          backgroundColor: _getStatusColor(order.status).withOpacity( 0.1),
           child: Icon(_getStatusIcon(order.status), color: _getStatusColor(order.status), size: 20),
         ),
         title: Text(order.customerName.isNotEmpty ? order.customerName : 'Order #${order.id.substring(0, 6)}'),
@@ -281,7 +280,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 const Icon(Icons.storefront, color: AppColors.goldLight, size: 40),
                 const SizedBox(height: 8),
                 const Text('Admin Panel', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
-                Text('Suresh Handlooms', style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 13)),
+                Text('Suresh Handlooms', style: TextStyle(color: Colors.white.withOpacity( 0.8), fontSize: 13)),
               ],
             ),
           ),

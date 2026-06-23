@@ -7,7 +7,6 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/utils/image_compressor.dart';
 import '../../models/product_model.dart';
-import '../../models/category_model.dart';
 import '../../providers/product_provider.dart';
 import '../../services/storage_service.dart';
 

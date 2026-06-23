@@ -10,7 +10,6 @@ import '../../models/product_model.dart';
 import '../../models/review_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/cart_provider.dart';
-import '../../providers/product_provider.dart';
 import '../../services/firestore_service.dart';
 import '../../services/analytics_service.dart';
 import '../../widgets/rating_bar.dart';

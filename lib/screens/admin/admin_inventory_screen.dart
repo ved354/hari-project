@@ -39,7 +39,7 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
                   leading: Container(
                     width: 48, height: 48,
                     decoration: BoxDecoration(
-                      color: _getStockColor(p.stock).withValues(alpha: 0.1),
+                      color: _getStockColor(p.stock).withOpacity( 0.1),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Center(child: Text('${p.stock}', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: _getStockColor(p.stock)))),
@@ -50,7 +50,7 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
                     const SizedBox(width: 8),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                      decoration: BoxDecoration(color: _getStockColor(p.stock).withValues(alpha: 0.1), borderRadius: BorderRadius.circular(4)),
+                      decoration: BoxDecoration(color: _getStockColor(p.stock).withOpacity( 0.1), borderRadius: BorderRadius.circular(4)),
                       child: Text(_getStockLabel(p.stock), style: TextStyle(fontSize: 10, color: _getStockColor(p.stock), fontWeight: FontWeight.w600)),
                     ),
                   ]),

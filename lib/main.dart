@@ -45,6 +45,7 @@ import 'screens/customer/profile_screen.dart';
 import 'screens/customer/search_screen.dart';
 import 'screens/customer/about_screen.dart';
 import 'screens/customer/contact_screen.dart';
+import 'screens/customer/login_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -128,7 +129,9 @@ class SureshHandloomsApp extends StatelessWidget {
       case '/contact':
         return _slide(const ContactScreen());
       case '/login':
-        return _slide(const AdminLoginScreen());
+        return _slide(const CustomerLoginScreen());
+      case '/customer/login':
+        return _slide(const CustomerLoginScreen());
 
       // Admin routes
       case '/admin/login':

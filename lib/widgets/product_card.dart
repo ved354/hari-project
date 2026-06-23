@@ -116,7 +116,7 @@ class ProductCard extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.all(6),
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.9),
+                            color: Colors.white.withOpacity(0.9),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
@@ -135,7 +135,7 @@ class ProductCard extends StatelessWidget {
                   if (product.stock <= 0)
                     Positioned.fill(
                       child: Container(
-                        color: Colors.black.withValues(alpha: 0.4),
+                        color: Colors.black.withOpacity(0.4),
                         child: const Center(
                           child: Text(
                             'OUT OF STOCK',

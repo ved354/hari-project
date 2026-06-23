@@ -24,7 +24,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   final _cityCtrl = TextEditingController();
   final _pincodeCtrl = TextEditingController();
   final _upiRefCtrl = TextEditingController();
-  bool _paymentDone = false;
 
   @override
   void dispose() {
@@ -45,7 +44,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     if (!success && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not open UPI app. Please pay manually.')));
     }
-    setState(() => _paymentDone = true);
   }
 
   Future<void> _confirmOrder() async {

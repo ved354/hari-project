@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../../core/constants/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -18,7 +19,20 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
     _controller.forward();
     Future.delayed(const Duration(seconds: 2), () {
-      if (mounted) Navigator.pushReplacementNamed(context, '/home');
+      if (mounted) {
+        final user = FirebaseAuth.instance.currentUser;
+        if (user != null) {
+          // Already logged in — check if admin
+          if (user.email == 'admin@sureshhandlooms.com') {
+            Navigator.pushReplacementNamed(context, '/admin/dashboard');
+          } else {
+            Navigator.pushReplacementNamed(context, '/home');
+          }
+        } else {
+          // Not logged in — show customer login
+          Navigator.pushReplacementNamed(context, '/home');
+        }
+      }
     });
   }
 
@@ -40,7 +54,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                   width: 120, height: 120,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.white.withValues(alpha: 0.15),
+                    color: Colors.white.withOpacity(0.15),
                     border: Border.all(color: AppColors.goldLight, width: 3),
                   ),
                   child: const Icon(Icons.storefront, color: AppColors.goldLight, size: 56),

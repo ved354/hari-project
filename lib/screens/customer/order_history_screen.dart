@@ -44,14 +44,14 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                 margin: const EdgeInsets.only(bottom: 12),
                 child: ListTile(
                   leading: CircleAvatar(
-                    backgroundColor: _getStatusColor(order.status).withValues(alpha: 0.15),
+                    backgroundColor: _getStatusColor(order.status).withOpacity( 0.15),
                     child: Icon(_getStatusIcon(order.status), color: _getStatusColor(order.status), size: 20),
                   ),
                   title: Text('Order #${order.id.substring(0, 8)}'),
                   subtitle: Text('₹${order.totalAmount.toStringAsFixed(0)} • ${DateFormat('dd MMM yyyy').format(order.createdAt)}'),
                   trailing: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(color: _getStatusColor(order.status).withValues(alpha: 0.1), borderRadius: BorderRadius.circular(8)),
+                    decoration: BoxDecoration(color: _getStatusColor(order.status).withOpacity( 0.1), borderRadius: BorderRadius.circular(8)),
                     child: Text(order.status, style: TextStyle(color: _getStatusColor(order.status), fontSize: 12, fontWeight: FontWeight.w600)),
                   ),
                   onTap: () => Navigator.pushNamed(context, '/order/${order.id}'),

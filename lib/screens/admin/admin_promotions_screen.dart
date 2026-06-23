@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:image_picker/image_picker.dart';
 import '../../core/constants/app_colors.dart';
 import '../../models/promotion_model.dart';
 import '../../services/firestore_service.dart';
-import '../../services/storage_service.dart';
-import '../../core/utils/image_compressor.dart';
 
 class AdminPromotionsScreen extends StatefulWidget {
   const AdminPromotionsScreen({super.key});
@@ -15,7 +12,6 @@ class AdminPromotionsScreen extends StatefulWidget {
 
 class _AdminPromotionsScreenState extends State<AdminPromotionsScreen> {
   final FirestoreService _firestoreService = FirestoreService();
-  final StorageService _storageService = StorageService();
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +39,7 @@ class _AdminPromotionsScreenState extends State<AdminPromotionsScreen> {
                 margin: const EdgeInsets.only(bottom: 12),
                 child: ListTile(
                   leading: CircleAvatar(
-                    backgroundColor: promo.isRunning ? AppColors.success.withValues(alpha: 0.1) : AppColors.surfaceVariant,
+                    backgroundColor: promo.isRunning ? AppColors.success.withOpacity( 0.1) : AppColors.surfaceVariant,
                     child: Icon(Icons.campaign, color: promo.isRunning ? AppColors.success : AppColors.textLight),
                   ),
                   title: Text(promo.title),

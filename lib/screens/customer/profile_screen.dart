@@ -44,8 +44,13 @@ class ProfileScreen extends StatelessWidget {
                 _menuItem(Icons.favorite, 'Wishlist', () => Navigator.pushNamed(context, '/wishlist')),
                 _menuItem(Icons.info, 'About Us', () => Navigator.pushNamed(context, '/about')),
                 _menuItem(Icons.contact_mail, 'Contact Us', () => Navigator.pushNamed(context, '/contact')),
+                if (auth.isAdmin)
+                  _menuItem(Icons.admin_panel_settings, 'Admin Portal', () => Navigator.pushNamed(context, '/admin/dashboard')),
                 const SizedBox(height: 16),
-                _menuItem(Icons.logout, 'Logout', () => auth.signOut(), color: AppColors.error),
+                _menuItem(Icons.logout, 'Logout', () {
+                  auth.signOut();
+                  Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
+                }, color: AppColors.error),
               ],
             ),
           );
